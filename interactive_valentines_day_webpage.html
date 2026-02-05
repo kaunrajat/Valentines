@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine's Day ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 450px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      padding: 25px;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .input-group {
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    textarea { resize: none; }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background: #e63946;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      background: #d62839;
+      transform: scale(1.05);
+    }
+
+    .result {
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .heart {
+      font-size: 40px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Valentine's Day Surprise ❤️</h1>
+    <p>Create a personalized Valentine message</p>
+
+    <div class="input-group">
+      <label>Your Name</label>
+      <input type="text" id="yourName" placeholder="e.g. Rajat" />
+    </div>
+
+    <div class="input-group">
+      <label>Your Partner's Name</label>
+      <input type="text" id="partnerName" placeholder="e.g. Akshita" />
+    </div>
+
+    <div class="input-group">
+      <label>Message</label>
+      <textarea id="message" rows="3" placeholder="Write something romantic..."></textarea>
+    </div>
+
+    <div class="input-group">
+      <label>Choose Mood</label>
+      <select id="mood">
+        <option value="romantic">Romantic 💖</option>
+        <option value="cute">Cute 🥰</option>
+        <option value="funny">Funny 😂</option>
+      </select>
+    </div>
+
+    <button onclick="generateCard()">Generate Valentine 💌</button>
+
+    <div class="result" id="result">
+      <div class="heart">❤️</div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMessage"></p>
+    </div>
+  </div>
+
+  <script>
+    function generateCard() {
+      const yourName = document.getElementById('yourName').value || 'Someone';
+      const partnerName = document.getElementById('partnerName').value || 'Someone Special';
+      const message = document.getElementById('message').value || 'You make my world brighter every day.';
+      const mood = document.getElementById('mood').value;
+
+      let moodLine = '';
+      if (mood === 'romantic') moodLine = 'Every heartbeat whispers your name.';
+      if (mood === 'cute') moodLine = 'You are my favorite notification 😄';
+      if (mood === 'funny') moodLine = 'I love you more than WiFi and food combined 😜';
+
+      document.getElementById('resultTitle').innerText = `Happy Valentine’s Day, ${partnerName}!`;
+      document.getElementById('resultMessage').innerText = `${message}\n\n— ${yourName}\n${moodLine}`;
+
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
